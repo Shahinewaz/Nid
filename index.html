@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ডাটা ইনপুট</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; padding: 20px; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #1a73e8; margin-bottom: 20px; }
+        label { display: block; margin: 12px 0 6px; font-weight: 600; color: #333; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            width: 100%;
+            background: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background: #1557b0; }
+        .photo-preview { margin-top: 10px; text-align: center; }
+        .photo-preview img { width: 100px; height: 120px; object-fit: cover; border: 2px solid #ddd; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>জাতীয় পরিচয়পত্রের তথ্য দিন</h2>
+        <form id="nidForm">
+            <label>নাম (বাংলা):</label>
+            <input type="text" id="name_bn" required>
+
+            <label>Name (English):</label>
+            <input type="text" id="name_en" required>
+
+            <label>পিতা:</label>
+            <input type="text" id="father" required>
+
+            <label>মাতা:</label>
+            <input type="text" id="mother" required>
+
+            <label>Date of Birth:</label>
+            <input type="text" id="dob" placeholder="28 Dec 2000" required>
+
+            <label>ID NO:</label>
+            <input type="text" id="idno" required>
+
+            <label>পাসপোর্ট সাইজ ছবি:</label>
+            <input type="file" id="photo" accept="image/*">
+
+            <div class="photo-preview" id="preview"></div>
+
+            <label>সিগনেচার (টেক্সট):</label>
+            <input type="text" id="signature" placeholder="shahi" value="shahi">
+
+            <button type="submit">কার্ড দেখান →</button>
+        </form>
+    </div>
+
+    <script>
+        // ছবির প্রিভিউ
+        document.getElementById('photo').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview').innerHTML = `<img src="${e.target.result}" alt="প্রিভিউ">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ফর্ম সাবমিট → card.html এ পাঠানো
+        document.getElementById('nidForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const data = {
+                name_bn: document.getElementById('name_bn').value,
+                name_en: document.getElementById('name_en').value,
+                father: document.getElementById('father').value,
+                mother: document.getElementById('mother').value,
+                dob: document.getElementById('dob').value,
+                idno: document.getElementById('idno').value,
+                signature: document.getElementById('signature').value,
+                photo: ''
+            };
+
+            // ছবি বেস64 হিসেবে
+            const photoFile = document.getElementById('photo').files[0];
+            if (photoFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    data.photo = e.target.result;
+                    localStorage.setItem('nidData', JSON.stringify(data));
+                    window.location.href = 'card.html';
+                };
+                reader.readAsDataURL(photoFile);
+            } else {
+                // ডিফল্ট ছবি
+                data.photo = 'https://i.ibb.co.com/G32j3Lqs/IMG-20251030-153219.jpg';
+                localStorage.setItem('nidData', JSON.stringify(data));
+                window.location.href = 'card.html';
+            }
+        });
+    </script>
+</body>
+</html>

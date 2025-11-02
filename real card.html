@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জাতীয় পরিচয়পত্র</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <script src="https://html2pdf.js.org/dist/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* তোমার পুরো CSS একদম অক্ষত — কোনো চেঞ্জ নাই */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { width: 100%; height: 100%; background-color: #ffffff; overflow: hidden; }
+        .white-canvas { width: 100%; height: 100vh; background-color: #ffffff; padding: 20px; display: flex; justify-content: center; align-items: center; }
+        .main-box { width: 100%; height: 100%; max-width: 1244px; max-height: 700px; border: 1px solid #000000; background-color: #ffffff; position: relative; padding: 40px; }
+        .small-box { width: 286px; height: 190px; border: 1.5px solid #000000; background-color: #ffffff; position: absolute; top: 2; left: 50%; transform: translateX(-50%); padding-top: 1px; padding-left: 5px; padding-right: 5px; overflow: visible; position: relative; }
+        .header { display: flex; align-items: flex-start; width: 100%; }
+        .small-box img { width: 35px; height: 35px; flex-shrink: 0; margin-top: 5px; }
+        .text-content { margin-left: 6px; font-family: 'Arial', sans-serif; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+        .bn-text { color: #444; font-size: 14px; font-weight: 450; margin-top: 2px; margin-left: 20px; font-family: 'Noto Sans Bengali', sans-serif; }
+        .en-text { color: #4CAF50; font-size: 10px; font-weight: 750; margin-top: -2px; margin-left: 1px; }
+        .footer-text { margin-top: -4px; margin-left: 84px; font-family: 'Arial', sans-serif; font-size: 9px; font-weight: bold; color: #111; white-space: nowrap; }
+        .footer-text .red { color: #D32F2F; }
+        .footer-text .thin { font-weight: 420; }
+        .underline { position: absolute; left: 0; right: 0; bottom: 133px; height: 1.7px; background-color: #000000; z-index: 1; }
+        .passport-photo { position: absolute; left: 1px; bottom: 57px; width: 60px; height: 75px; background-color: #f0f0f0; background-size: cover; background-position: center; z-index: 2; }
+        .signature { position: absolute; left: 8px; bottom: 37px; font-family: 'Kalam', cursive; font-size: 10px; color: #000; font-weight: 600; white-space: nowrap; z-index: 6; padding-left: 9px; transform: rotate(-6deg); transform-origin: left bottom; filter: blur(0.4px); text-shadow: 0 0 1px rgba(0,0,0,0.3), 1px 1px 0 rgba(0,0,0,0.1); opacity: 0.72; }
+        .side-logo { position: absolute; left: 103px; bottom: 12px; width: 120px; height: 120px; background-image: url('https://i.ibb.co.com/8gj2sLpv/cropped-circle-image-1.png'); background-size: contain; background-repeat: no-repeat; background-position: center; z-index: 2; opacity: 0.50; }
+        .info-line { position: absolute; color: #000000; white-space: nowrap; z-index: 2; }
+        .label-bn { font-family: 'Noto Sans Bengali', sans-serif; font-weight: 100; }
+        .label-en { font-family: 'Arial', sans-serif; color: #111; font-weight: 610; }
+        .name-bn   { left: 71px; bottom: 106px; font-size: 14px; }
+        .name-en   { left: 70px; bottom: 87px;  font-size: 11px; font-weight: 650; opacity:0.77; }
+        .father    { left: 70px; bottom: 64px;  font-size: 12px; }
+        .mother    { left: 70px; bottom: 44px;  font-size: 12px; }
+        .dob       { left: 69px; bottom: 27px;  font-size: 12px; font-weight: 650; opacity:0.88; }
+        .idno      { left: 69px; bottom: 9px;   font-size: 12px; font-weight:650; opacity:0.88;}
+        .value { position: absolute; right: 12px; font-weight: bold; white-space: nowrap; z-index: 3; }
+        .value-name   { left:110px; bottom: 106px; font-size: 14px; color: #000; }
+        .value-en     { left:110px; bottom: 87px;  font-size: 13px; color: #000; font-weight: 650; opacity:0.90;}
+        .value-father { left:109px; bottom: 64px;  font-size: 12px; color: #000; font-weight:500; opacity:1.0;}
+        .value-mother { left:109px; bottom: 44px;  font-size: 11px; color: #111; font-weight:500; opacity:1.0; }
+        .value-dob    { left:150px; bottom: 27px;  font-size: 13px; color: #D32F2F; }
+        .value-idno   { left:110px; bottom: 9px;   font-size: 13px; color: #D32F2F; font-weight: 700; text-shadow: 0.1px 0.1px 1px #D32F2F; z-index: 10; }
+
+        .btn-container { text-align: center; margin-top: 20px; }
+        button { padding: 10px 20px; background: #1a73e8; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #1557b0; }
+    </style>
+</head>
+<body>
+    <div class="white-canvas">
+        <div class="main-box">
+            <div class="small-box">
+                <div class="header">
+                    <img src="https://i.ibb.co.com/tp7bkR83/cropped-circle-image.png" alt="লোগো">
+                    <div class="text-content">
+                        <div class="bn-text">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</div>
+                        <div class="en-text">Government Of the People's Republic Of Bangladesh</div>
+                    </div>
+                </div>
+                <div class="footer-text">
+                    <span class="red">National ID Card</span> / <span class="thin">জাতীয় পরিচয় পত্র</span>
+                </div>
+                <div class="underline"></div>
+                <div class="passport-photo" id="photo"></div>
+                <div class="signature" id="signature">shahi</div>
+                <div class="side-logo"></div>
+
+                <div class="info-line name-bn label-bn">নাম:</div>
+                <div class="info-line name-en label-en">Name:</div>
+                <div class="info-line father label-bn">পিতা:</div>
+                <div class="info-line mother label-bn">মাতা:</div>
+                <div class="info-line dob label-en">Date of Birth:</div>
+                <div class="info-line idno label-en">ID NO:</div>
+
+                <div class="value value-name" id="name_bn_val">মোঃ শাহী নেওয়াজ</div>
+                <div class="value value-en" id="name_en_val">MD SHAHI NEWAZ</div>
+                <div class="value value-father" id="father_val">মোঃ আবদুন্নুর</div>
+                <div class="value value-mother" id="mother_val">সায়েদা জাহান</div>
+                <div class="value value-dob" id="dob_val">28 Dec 2000</div>
+                <div class="value value-idno" id="idno_val">41872626211</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button onclick="downloadPDF()">PDF ডাউনলোড করুন</button>
+        <button onclick="window.location.href='form.html'" style="background:#666; margin-left:10px;">নতুন কার্ড</button>
+    </div>
+
+    <script>
+        // লোকালস্টোরেজ থেকে ডাটা নাও
+        const data = JSON.parse(localStorage.getItem('nidData')) || {};
+
+        // ডিফল্ট ডাটা (যদি কিছু না থাকে)
+        const defaults = {
+            name_bn: 'মোঃ শাহী নেওয়াজ',
+            name_en: 'MD SHAHI NEWAZ',
+            father: 'মোঃ আবদুন্নুর',
+            mother: 'সায়েদা জাহান',
+            dob: '28 Dec 2000',
+            idno: '41872626211',
+            photo: 'https://i.ibb.co.com/G32j3Lqs/IMG-20251030-153219.jpg',
+            signature: 'shahi'
+        };
+
+        const final = { ...defaults, ...data };
+
+        // ডাটা আপডেট করো
+        document.getElementById('name_bn_val').textContent = final.name_bn;
+        document.getElementById('name_en_val').textContent = final.name_en;
+        document.getElementById('father_val').textContent = final.father;
+        document.getElementById('mother_val').textContent = final.mother;
+        document.getElementById('dob_val').textContent = final.dob;
+        document.getElementById('idno_val').textContent = final.idno;
+        document.getElementById('signature').textContent = final.signature;
+        document.getElementById('photo').style.backgroundImage = `url('${final.photo}')`;
+
+        // PDF ডাউনলোড
+        function downloadPDF() {
+            const element = document.querySelector('.main-box');
+            html2pdf()
+                .from(element)
+                .set({
+                    margin: [0, 0],
+                    filename: `NID_${final.idno}.pdf`,
+                    html2canvas: { scale: 3 },
+                    jsPDF: { unit: 'px', format: [1244, 700] }
+                })
+                .save();
+        }
+    </script>
+</body>
+</html>
